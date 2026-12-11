@@ -19,7 +19,7 @@ a{color:#012501;text-decoration:none}a:hover{color:#571111}
 .zoom img{transition:transform 1.2s ease}.zoom:hover img{transform:scale(1.04)}
 .reel::-webkit-scrollbar{display:none}
 </style>
-<style>html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}</style>
+<style>.snd{transition:background .25s ease,color .25s ease,border-color .25s ease}.snd .on{display:none}.snd[aria-pressed="true"]{background:#D4B27A!important;color:#012501!important;border-color:#D4B27A!important}.snd[aria-pressed="true"] .on{display:block}.snd[aria-pressed="true"] .off{display:none}.snd[aria-pressed="true"] .wave1{animation:snd 1.2s ease-in-out infinite}.snd[aria-pressed="true"] .wave2{animation:snd 1.2s ease-in-out .3s infinite}@keyframes snd{0%,100%{opacity:.25}50%{opacity:1}}html{scroll-behavior:smooth}*{box-sizing:border-box}img{max-width:100%}</style>
 </head>
 <body>
 <div style="background: #F4EDE3; color: #012501; font-family: 'Inter', system-ui, sans-serif; min-height: 100vh">
@@ -91,9 +91,9 @@ a{color:#012501;text-decoration:none}a:hover{color:#571111}
 <section id="film" style="background: #012501; color: #F4EDE3; padding: 96px 4vw; display: flex; flex-direction: column; align-items: center; gap: 36px; border-top: 1px solid #1F3A1A">
 <div style="width: 100%; max-width: 1040px; display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px">
 <h2 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 400; font-size: clamp(36px, 4vw, 60px); line-height: 1">Becoming <span style="letter-spacing: 0.12em">ONIJAMA</span></h2>
-<button type="button" id="sound-btn" aria-pressed="false" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 1px solid #F4EDE3; background: transparent; color: #F4EDE3; font: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer">
-<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M17 9a4 4 0 0 1 0 6"></path></svg>
-<span id="sound-label">Sound on</span>
+<button type="button" id="sound-btn" class="snd" aria-pressed="false" aria-label="Sound off. Tap to turn sound on" style="display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; border: 1px solid #F4EDE3; background: transparent; color: #F4EDE3; font: inherit; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer">
+<span class="off"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path d="M17 9.5l5 5M22 9.5l-5 5"></path></svg></span><span class="on"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h4l5-4v14l-5-4H4z"></path><path class="wave1" d="M16.5 9.5a3.5 3.5 0 0 1 0 5"></path><path class="wave2" d="M19 7a7 7 0 0 1 0 10"></path></svg></span>
+<span id="sound-label">Sound off</span>
 </button>
 </div>
 <div style="width: 100%; max-width: 1040px; aspect-ratio: 4 / 3; background: #000; overflow: hidden">
@@ -162,7 +162,7 @@ a{color:#012501;text-decoration:none}a:hover{color:#571111}
   b.addEventListener('click',function(){
     var on=v.muted; v.muted=!on;
     if(on){ v.currentTime=0; var q=v.play(); if(q&&q.catch) q.catch(function(){}); }
-    b.setAttribute('aria-pressed',String(on)); l.textContent=on?'Sound off':'Sound on';
+    b.setAttribute('aria-pressed',String(on)); l.textContent=on?'Sound on':'Sound off'; b.setAttribute('aria-label', on?'Sound on. Tap to mute':'Sound off. Tap to turn sound on');
   });
 })();
 </script>
